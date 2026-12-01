@@ -1,0 +1,70 @@
+{
+  "galleries": [
+    {
+      "id": "live-music",
+      "title": "Live Music",
+      "subtitle": "Concerti · Backstage · Live",
+      "category": "CONCERTI",
+      "description": "L'energia del palco, la luce, il pubblico e tutto quello che succede dietro le quinte.",
+      "cover": "images/demo-concerti/01.svg",
+      "photos": [
+        {
+          "src": "images/demo-concerti/01.svg",
+          "caption": "Sul palco — 01"
+        },
+        {
+          "src": "images/demo-concerti/02.svg",
+          "caption": "Luci e atmosfera — 02"
+        },
+        {
+          "src": "images/demo-concerti/03.svg",
+          "caption": "Backstage — 03"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "subtitle": "Corporate · Live · Reportage",
+      "category": "EVENTI",
+      "description": "Il racconto degli eventi attraverso dettagli, persone e momenti spontanei.",
+      "cover": "images/demo-evento/01.svg",
+      "photos": [
+        {
+          "src": "images/demo-evento/01.svg",
+          "caption": "Il racconto — 01"
+        },
+        {
+          "src": "images/demo-evento/02.svg",
+          "caption": "Il racconto — 02"
+        },
+        {
+          "src": "images/demo-evento/03.svg",
+          "caption": "Il racconto — 03"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "title": "Sports",
+      "subtitle": "Competizione · Azione · Emozione",
+      "category": "SPORT",
+      "description": "Azione, concentrazione e istanti decisivi: la fotografia sportiva nel vivo della competizione.",
+      "cover": "images/demo-sport/01.svg",
+      "photos": [
+        {
+          "src": "images/demo-sport/01.svg",
+          "caption": "In gara — 01"
+        },
+        {
+          "src": "images/demo-sport/02.svg",
+          "caption": "Il momento decisivo — 02"
+        },
+        {
+          "src": "images/demo-sport/03.svg",
+          "caption": "Oltre il traguardo — 03"
+        }
+      ]
+    }
+  ]
+}
