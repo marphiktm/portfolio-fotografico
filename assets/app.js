@@ -93,7 +93,7 @@ async function renderCategory(){
   src="${escapeHTML(cover)}"
   alt="${escapeHTML(g.title)}"
   loading="lazy"
-  style="${g.id === 'articolo-31' ? 'object-position: center 65%;' : 'object-position: center center;'}"
+  style="${g.id === 'articolo-31' ? 'object-position: center 35%;' : 'object-position: center center;'}"
 >`
               : `<div class="cover-placeholder">${escapeHTML(g.title)}</div>`}
             <span class="cover-cta">Apri galleria ↗</span>
