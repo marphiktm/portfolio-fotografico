@@ -2,8 +2,7 @@ const DATA_URL = 'galleries.json';
 async function loadGalleries(){const r=await fetch(DATA_URL);if(!r.ok)throw new Error('Impossibile leggere galleries.json');return r.json()}
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function galleryUrl(id){return `gallery.html?g=${encodeURIComponent(id)}`}
-async function renderHome()async function renderHome(){
-  const host = document.getElementById('gallery-list');
+async function renderHome(){  const host = document.getElementById('gallery-list');
   if(!host) return;
 
   const categories = [
