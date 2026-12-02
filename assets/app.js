@@ -10,8 +10,7 @@ async function renderHome(){  const host = document.getElementById('gallery-list
       id: 'concerti',
       title: 'Concerti',
       subtitle: 'Live music · Backstage · Festival',
-      cover: 'images/demo-concerti/01.svg'
-    },
+cover: 'images/concerti/live-music/01.webp'    },
     {
       id: 'eventi',
       title: 'Eventi',
