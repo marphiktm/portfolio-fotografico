@@ -1,16 +1,37 @@
+
 const DATA_URL = 'galleries.json';
-async function loadGalleries(){const r=await fetch(DATA_URL);if(!r.ok)throw new Error('Impossibile leggere galleries.json');return r.json()}
-function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function galleryUrl(id){return `gallery.html?g=${encodeURIComponent(id)}`}
-async function renderHome(){  const host = document.getElementById('gallery-list');
-  if(!host) return;
+
+async function loadGalleries() {
+  const r = await fetch(DATA_URL);
+  if (!r.ok) throw new Error('Impossibile leggere galleries.json');
+  return r.json();
+}
+
+function escapeHTML(s = '') {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+function galleryUrl(id) {
+  return `gallery.html?g=${encodeURIComponent(id)}`;
+}
+
+async function renderHome() {
+  const host = document.getElementById('gallery-list');
+  if (!host) return;
 
   const categories = [
     {
       id: 'concerti',
       title: 'Concerti',
       subtitle: 'Live music · Backstage · Festival',
-cover: 'images/concerti/live-music/01.webp'    },
+      cover: 'images/concerti/jax/01.webp'
+    },
     {
       id: 'eventi',
       title: 'Eventi',
@@ -27,7 +48,7 @@ cover: 'images/concerti/live-music/01.webp'    },
 
   document.getElementById('gallery-count').textContent = '03 CATEGORIE';
 
-  host.innerHTML = categories.map((c, i) => `
+  host.innerHTML = categories.map(c => `
     <article class="gallery-card">
       <a class="gallery-cover" href="category.html?c=${c.id}">
         <img src="${c.cover}" alt="${c.title}" loading="lazy">
@@ -38,13 +59,123 @@ cover: 'images/concerti/live-music/01.webp'    },
     </article>
   `).join('');
 }
-async function renderGallery(){const grid=document.getElementById('photo-grid');if(!grid)return;try{const data=await loadGalleries();const id=new URLSearchParams(location.search).get('g');const g=data.galleries.find(x=>x.id===id);if(!g){document.getElementById('gallery-title').textContent='Galleria non trovata';grid.innerHTML='<p class="empty-state">Torna all’archivio e scegli una galleria.</p>';return}document.title=`${g.title} — Atelier`;document.getElementById('gallery-title').textContent=g.title;document.getElementById('gallery-category').textContent=g.category||'GALLERIA FOTOGRAFICA';document.getElementById('gallery-description').textContent=g.description||g.subtitle||'';document.getElementById('photo-count').textContent=`${String(g.photos.length).padStart(2,'0')} FOTOGRAFIE`;grid.innerHTML=g.photos.map((p,i)=>`<div class="photo-tile" role="button" tabindex="0" data-index="${i}" aria-label="Visualizza foto ${i+1}"><img src="${escapeHTML(p.src)}" alt="${escapeHTML(p.alt||p.caption||g.title)}" loading="lazy"><span class="photo-overlay">Visualizza foto</span></div>`).join('')||'<p class="empty-state">Questa galleria è ancora vuota.</p>';setupLightbox(g.photos)}catch(e){grid.innerHTML='<p class="empty-state">Errore nel caricamento della galleria.</p>'}}
-function setupLightbox(photos){const box=document.getElementById('lightbox'),img=document.getElementById('lightbox-image'),caption=document.getElementById('lightbox-caption'),counter=document.getElementById('lightbox-index');let current=0;function show(i){current=(i+photos.length)%photos.length;img.src=photos[current].src;img.alt=photos[current].alt||photos[current].caption||'';caption.textContent=photos[current].caption||'';counter.textContent=`${String(current+1).padStart(2,'0')} / ${String(photos.length).padStart(2,'0')}`}function open(i){show(i);box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('lightbox-close').focus()}function close(){box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow=''}document.querySelectorAll('.photo-tile').forEach(tile=>{const action=()=>open(Number(tile.dataset.index));tile.addEventListener('click',action);tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action()}})});document.getElementById('lightbox-close').addEventListener('click',close);document.getElementById('lightbox-prev').addEventListener('click',()=>show(current-1));document.getElementById('lightbox-next').addEventListener('click',()=>show(current+1));box.addEventListener('click',e=>{if(e.target===box)close()});document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});let startX=0;box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>50)show(current+(dx<0?1:-1))},{passive:true})}
-renderHome();renderGallery();
 
-async function renderCategory(){
+async function renderGallery() {
+  const grid = document.getElementById('photo-grid');
+  if (!grid) return;
+
+  try {
+    const data = await loadGalleries();
+    const id = new URLSearchParams(location.search).get('g');
+    const g = data.galleries.find(x => x.id === id);
+
+    if (!g) {
+      document.getElementById('gallery-title').textContent = 'Galleria non trovata';
+      grid.innerHTML = '<p class="empty-state">Torna all’archivio e scegli una galleria.</p>';
+      return;
+    }
+
+    document.title = `${g.title} — Atelier`;
+    document.getElementById('gallery-title').textContent = g.title;
+    document.getElementById('gallery-category').textContent = g.category || 'GALLERIA FOTOGRAFICA';
+    document.getElementById('gallery-description').textContent = g.description || g.subtitle || '';
+    document.getElementById('photo-count').textContent =
+      `${String(g.photos.length).padStart(2, '0')} FOTOGRAFIE`;
+
+    grid.innerHTML = g.photos.map((p, i) => `
+      <div class="photo-tile" role="button" tabindex="0"
+        data-index="${i}" aria-label="Visualizza foto ${i + 1}">
+        <img src="${escapeHTML(p.src)}"
+          alt="${escapeHTML(p.alt || p.caption || g.title)}"
+          loading="lazy">
+        <span class="photo-overlay">Visualizza foto</span>
+      </div>
+    `).join('') || '<p class="empty-state">Questa galleria è ancora vuota.</p>';
+
+    setupLightbox(g.photos);
+
+  } catch (e) {
+    grid.innerHTML = '<p class="empty-state">Errore nel caricamento della galleria.</p>';
+  }
+}
+
+function setupLightbox(photos) {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-image');
+  const caption = document.getElementById('lightbox-caption');
+  const counter = document.getElementById('lightbox-index');
+
+  let current = 0;
+
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    img.src = photos[current].src;
+    img.alt = photos[current].alt || photos[current].caption || '';
+    caption.textContent = photos[current].caption || '';
+    counter.textContent =
+      `${String(current + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+  }
+
+  function open(i) {
+    show(i);
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightbox-close').focus();
+  }
+
+  function close() {
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.photo-tile').forEach(tile => {
+    const action = () => open(Number(tile.dataset.index));
+
+    tile.addEventListener('click', action);
+
+    tile.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        action();
+      }
+    });
+  });
+
+  document.getElementById('lightbox-close').addEventListener('click', close);
+  document.getElementById('lightbox-prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('lightbox-next').addEventListener('click', () => show(current + 1));
+
+  box.addEventListener('click', e => {
+    if (e.target === box) close();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+
+  let startX = 0;
+
+  box.addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  box.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
+
+renderHome();
+renderGallery();
+
+async function renderCategory() {
   const host = document.getElementById('category-galleries');
-  if(!host) return;
+  if (!host) return;
 
   try {
     const data = await loadGalleries();
@@ -67,7 +198,7 @@ async function renderCategory(){
 
     const category = categories[id];
 
-    if(!category){
+    if (!category) {
       document.getElementById('category-title').textContent = 'Categoria non trovata';
       return;
     }
@@ -78,18 +209,29 @@ async function renderCategory(){
 
     document.title = `${category.title} — Atelier`;
     document.getElementById('category-title').textContent = category.title;
-    document.getElementById('category-label').textContent = 'PORTFOLIO / ' + category.title.toUpperCase();
+    document.getElementById('category-label').textContent =
+      'PORTFOLIO / ' + category.title.toUpperCase();
     document.getElementById('category-description').textContent = category.description;
     document.getElementById('category-count').textContent =
-      `${String(galleries.length).padStart(2,'0')} GALLERIE`;
+      `${String(galleries.length).padStart(2, '0')} GALLERIE`;
 
     host.innerHTML = galleries.map(g => {
       const cover = g.cover || g.photos?.[0]?.src;
+
+      const imageStyle = g.id === 'articolo-31'
+        ? 'object-position: center 35%;'
+        : 'object-position: center center;';
+
       return `
         <article class="gallery-card">
           <a class="gallery-cover" href="${galleryUrl(g.id)}">
             ${cover
-              ? `<img src="${escapeHTML(cover)}" alt="${escapeHTML(g.title)}" loading="lazy">`
+              ? `<img
+                  src="${escapeHTML(cover)}"
+                  alt="${escapeHTML(g.title)}"
+                  loading="lazy"
+                  style="${imageStyle}"
+                >`
               : `<div class="cover-placeholder">${escapeHTML(g.title)}</div>`}
             <span class="cover-cta">Apri galleria ↗</span>
           </a>
@@ -98,7 +240,7 @@ async function renderCategory(){
         </article>`;
     }).join('') || '<p class="empty-state">Le gallerie arriveranno presto.</p>';
 
-  } catch(e) {
+  } catch (e) {
     host.innerHTML = '<p class="empty-state">Errore nel caricamento delle gallerie.</p>';
   }
 }

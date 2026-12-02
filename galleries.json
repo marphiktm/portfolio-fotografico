@@ -9,18 +9,9 @@
       "description": "Un racconto fotografico del live di JAX, tra palco, luci ed energia del pubblico.",
       "cover": "images/concerti/jax/01.webp",
       "photos": [
-        {
-          "src": "images/concerti/jax/01.webp",
-          "caption": "JAX — 01"
-        },
-        {
-          "src": "images/concerti/jax/02.webp",
-          "caption": "JAX — 02"
-        },
-        {
-          "src": "images/concerti/jax/03.webp",
-          "caption": "JAX — 03"
-        }
+        {"src": "images/concerti/jax/01.webp", "caption": "JAX — 01"},
+        {"src": "images/concerti/jax/02.webp", "caption": "JAX — 02"},
+        {"src": "images/concerti/jax/03.webp", "caption": "JAX — 03"}
       ]
     },
     {
@@ -31,46 +22,81 @@
       "description": "Una selezione di immagini dal concerto degli Articolo 31.",
       "cover": "images/concerti/articolo-31/01.webp",
       "photos": [
-        {
-          "src": "images/concerti/articolo-31/01.webp",
-          "caption": "Articolo 31 — 01"
-        },
-        {
-          "src": "images/concerti/articolo-31/02.webp",
-          "caption": "Articolo 31 — 02"
-        },
-        {
-          "src": "images/concerti/articolo-31/03.webp",
-          "caption": "Articolo 31 — 03"
-        },
-        {
-          "src": "images/concerti/articolo-31/04.webp",
-          "caption": "Articolo 31 — 04"
-        },
-        {
-          "src": "images/concerti/articolo-31/05.webp",
-          "caption": "Articolo 31 — 05"
-        },
-        {
-          "src": "images/concerti/articolo-31/06.webp",
-          "caption": "Articolo 31 — 06"
-        },
-        {
-          "src": "images/concerti/articolo-31/07.webp",
-          "caption": "Articolo 31 — 07"
-        },
-        {
-          "src": "images/concerti/articolo-31/08.webp",
-          "caption": "Articolo 31 — 08"
-        },
-        {
-          "src": "images/concerti/articolo-31/09.webp",
-          "caption": "Articolo 31 — 09"
-        },
-        {
-          "src": "images/concerti/articolo-31/10.webp",
-          "caption": "Articolo 31 — 10"
-        }
+        {"src": "images/concerti/articolo-31/01.webp", "caption": "Articolo 31 — 01"},
+        {"src": "images/concerti/articolo-31/02.webp", "caption": "Articolo 31 — 02"},
+        {"src": "images/concerti/articolo-31/03.webp", "caption": "Articolo 31 — 03"},
+        {"src": "images/concerti/articolo-31/04.webp", "caption": "Articolo 31 — 04"},
+        {"src": "images/concerti/articolo-31/05.webp", "caption": "Articolo 31 — 05"},
+        {"src": "images/concerti/articolo-31/06.webp", "caption": "Articolo 31 — 06"},
+        {"src": "images/concerti/articolo-31/07.webp", "caption": "Articolo 31 — 07"},
+        {"src": "images/concerti/articolo-31/08.webp", "caption": "Articolo 31 — 08"},
+        {"src": "images/concerti/articolo-31/09.webp", "caption": "Articolo 31 — 09"},
+        {"src": "images/concerti/articolo-31/10.webp", "caption": "Articolo 31 — 10"},
+        {"src": "images/concerti/articolo-31/11.webp", "caption": "Articolo 31 — 11"},
+        {"src": "images/concerti/articolo-31/12.webp", "caption": "Articolo 31 — 12"},
+        {"src": "images/concerti/articolo-31/13.webp", "caption": "Articolo 31 — 13"},
+        {"src": "images/concerti/articolo-31/14.webp", "caption": "Articolo 31 — 14"},
+        {"src": "images/concerti/articolo-31/15.webp", "caption": "Articolo 31 — 15"},
+        {"src": "images/concerti/articolo-31/16.webp", "caption": "Articolo 31 — 16"},
+        {"src": "images/concerti/articolo-31/17.webp", "caption": "Articolo 31 — 17"}
+      ]
+    },
+    {
+      "id": "calcio",
+      "title": "Calcio",
+      "subtitle": "Sport · Azione · Competizione",
+      "category": "SPORT",
+      "description": "Il calcio raccontato attraverso azioni, emozioni e momenti decisivi.",
+      "cover": "images/sport/calcio/01.webp",
+      "photos": [
+        {"src": "images/sport/calcio/01.webp", "caption": "Calcio — 01"},
+        {"src": "images/sport/calcio/02.webp", "caption": "Calcio — 02"},
+        {"src": "images/sport/calcio/03.webp", "caption": "Calcio — 03"},
+        {"src": "images/sport/calcio/04.webp", "caption": "Calcio — 04"},
+        {"src": "images/sport/calcio/05.webp", "caption": "Calcio — 05"},
+        {"src": "images/sport/calcio/06.webp", "caption": "Calcio — 06"},
+        {"src": "images/sport/calcio/07.webp", "caption": "Calcio — 07"},
+        {"src": "images/sport/calcio/08.webp", "caption": "Calcio — 08"},
+        {"src": "images/sport/calcio/09.webp", "caption": "Calcio — 09"},
+        {"src": "images/sport/calcio/10.webp", "caption": "Calcio — 10"},
+        {"src": "images/sport/calcio/11.webp", "caption": "Calcio — 11"}
+      ]
+    },
+    {
+      "id": "danza",
+      "title": "Danza",
+      "subtitle": "Movimento · Espressione · Arte",
+      "category": "SPORT",
+      "description": "Movimento, tecnica ed espressività raccontati attraverso la fotografia.",
+      "cover": "images/sport/danza/01.webp",
+      "photos": [
+        {"src": "images/sport/danza/01.webp", "caption": "Danza — 01"},
+        {"src": "images/sport/danza/02.webp", "caption": "Danza — 02"},
+        {"src": "images/sport/danza/03.webp", "caption": "Danza — 03"},
+        {"src": "images/sport/danza/04.webp", "caption": "Danza — 04"},
+        {"src": "images/sport/danza/05.webp", "caption": "Danza — 05"},
+        {"src": "images/sport/danza/06.webp", "caption": "Danza — 06"},
+        {"src": "images/sport/danza/07.webp", "caption": "Danza — 07"},
+        {"src": "images/sport/danza/08.webp", "caption": "Danza — 08"},
+        {"src": "images/sport/danza/09.webp", "caption": "Danza — 09"},
+        {"src": "images/sport/danza/10.webp", "caption": "Danza — 10"}
+      ]
+    },
+    {
+      "id": "pallavolo",
+      "title": "Pallavolo",
+      "subtitle": "Sport · Squadra · Azione",
+      "category": "SPORT",
+      "description": "La pallavolo tra intensità, gioco di squadra e istanti decisivi.",
+      "cover": "images/sport/pallavolo/01.webp",
+      "photos": [
+        {"src": "images/sport/pallavolo/01.webp", "caption": "Pallavolo — 01"},
+        {"src": "images/sport/pallavolo/02.webp", "caption": "Pallavolo — 02"},
+        {"src": "images/sport/pallavolo/03.webp", "caption": "Pallavolo — 03"},
+        {"src": "images/sport/pallavolo/04.webp", "caption": "Pallavolo — 04"},
+        {"src": "images/sport/pallavolo/05.webp", "caption": "Pallavolo — 05"},
+        {"src": "images/sport/pallavolo/06.webp", "caption": "Pallavolo — 06"},
+        {"src": "images/sport/pallavolo/07.webp", "caption": "Pallavolo — 07"}
       ]
     },
     {
@@ -81,40 +107,9 @@
       "description": "Il racconto degli eventi attraverso dettagli, persone e momenti spontanei.",
       "cover": "images/demo-evento/01.svg",
       "photos": [
-        {
-          "src": "images/demo-evento/01.svg",
-          "caption": "Il racconto — 01"
-        },
-        {
-          "src": "images/demo-evento/02.svg",
-          "caption": "Il racconto — 02"
-        },
-        {
-          "src": "images/demo-evento/03.svg",
-          "caption": "Il racconto — 03"
-        }
-      ]
-    },
-    {
-      "id": "sports",
-      "title": "Sports",
-      "subtitle": "Competizione · Azione · Emozione",
-      "category": "SPORT",
-      "description": "Azione, concentrazione e istanti decisivi: la fotografia sportiva nel vivo della competizione.",
-      "cover": "images/demo-sport/01.svg",
-      "photos": [
-        {
-          "src": "images/demo-sport/01.svg",
-          "caption": "In gara — 01"
-        },
-        {
-          "src": "images/demo-sport/02.svg",
-          "caption": "Il momento decisivo — 02"
-        },
-        {
-          "src": "images/demo-sport/03.svg",
-          "caption": "Oltre il traguardo — 03"
-        }
+        {"src": "images/demo-evento/01.svg", "caption": "Il racconto — 01"},
+        {"src": "images/demo-evento/02.svg", "caption": "Il racconto — 02"},
+        {"src": "images/demo-evento/03.svg", "caption": "Il racconto — 03"}
       ]
     }
   ]
