@@ -42,8 +42,7 @@ async function renderHome() {
       id: 'sport',
       title: 'Sport',
       subtitle: 'Azione · Competizione · Emozioni',
-      cover: 'images/demo-sport/01.svg'
-    }
+      cover: 'images/sport/pallavolo/05.webp'    }
   ];
 
   document.getElementById('gallery-count').textContent = '03 CATEGORIE';
