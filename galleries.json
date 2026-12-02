@@ -2,24 +2,74 @@
 {
   "galleries": [
     {
-      "id": "live-music",
-      "title": "Live Music",
-      "subtitle": "Concerti · Backstage · Live",
+      "id": "jax",
+      "title": "JAX",
+      "subtitle": "Live · Concerti · Backstage",
       "category": "CONCERTI",
-      "description": "L'energia del palco, la luce, il pubblico e tutto quello che succede dietro le quinte.",
-      "cover": "images/concerti/live-music/01.webp",
+      "description": "Un racconto fotografico del live di JAX, tra palco, luci ed energia del pubblico.",
+      "cover": "images/concerti/jax/01.webp",
       "photos": [
         {
-          "src": "images/concerti/live-music/01.webp",
-          "caption": "Sul palco — 01"
+          "src": "images/concerti/jax/01.webp",
+          "caption": "JAX — 01"
         },
         {
-          "src": "images/concerti/live-music/02.webp",
-          "caption": "Luci e atmosfera — 02"
+          "src": "images/concerti/jax/02.webp",
+          "caption": "JAX — 02"
         },
         {
-          "src": "images/concerti/live-music/03.webp",
-          "caption": "Backstage — 03"
+          "src": "images/concerti/jax/03.webp",
+          "caption": "JAX — 03"
+        }
+      ]
+    },
+    {
+      "id": "articolo-31",
+      "title": "Articolo 31",
+      "subtitle": "Live · Concerti · Backstage",
+      "category": "CONCERTI",
+      "description": "Una selezione di immagini dal concerto degli Articolo 31.",
+      "cover": "images/concerti/articolo-31/01.webp",
+      "photos": [
+        {
+          "src": "images/concerti/articolo-31/01.webp",
+          "caption": "Articolo 31 — 01"
+        },
+        {
+          "src": "images/concerti/articolo-31/02.webp",
+          "caption": "Articolo 31 — 02"
+        },
+        {
+          "src": "images/concerti/articolo-31/03.webp",
+          "caption": "Articolo 31 — 03"
+        },
+        {
+          "src": "images/concerti/articolo-31/04.webp",
+          "caption": "Articolo 31 — 04"
+        },
+        {
+          "src": "images/concerti/articolo-31/05.webp",
+          "caption": "Articolo 31 — 05"
+        },
+        {
+          "src": "images/concerti/articolo-31/06.webp",
+          "caption": "Articolo 31 — 06"
+        },
+        {
+          "src": "images/concerti/articolo-31/07.webp",
+          "caption": "Articolo 31 — 07"
+        },
+        {
+          "src": "images/concerti/articolo-31/08.webp",
+          "caption": "Articolo 31 — 08"
+        },
+        {
+          "src": "images/concerti/articolo-31/09.webp",
+          "caption": "Articolo 31 — 09"
+        },
+        {
+          "src": "images/concerti/articolo-31/10.webp",
+          "caption": "Articolo 31 — 10"
         }
       ]
     },
