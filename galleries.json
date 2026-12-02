@@ -1,25 +1,27 @@
 {
   "galleries": [
     {
-      "id": "live-music",
-      "title": "Live Music",
-      "subtitle": "Concerti · Backstage · Live",
-      "category": "CONCERTI",
-      "description": "L'energia del palco, la luce, il pubblico e tutto quello che succede dietro le quinte.",
-      "cover": "images/demo-concerti/01.svg",
-      "photos": [
-        {
-          "src": "images/demo-concerti/01.svg",
-          "caption": "Sul palco — 01"
-        },
-        {
-          "src": "images/demo-concerti/02.svg",
-          "caption": "Luci e atmosfera — 02"
-        },
-        {
-          "src": "images/demo-concerti/03.svg",
-          "caption": "Backstage — 03"
-        }
+  "id": "live-music",
+  "title": "Live Music",
+  "subtitle": "Concerti · Backstage · Live",
+  "category": "CONCERTI",
+  "description": "L'energia del palco, la luce, il pubblico e tutto quello che succede dietro le quinte.",
+  "cover": "images/concerti/live-music/01.webp",
+  "photos": [
+    {
+      "src": "images/concerti/live-music/01.webp",
+      "caption": "Sul palco — 01"
+    },
+    {
+      "src": "images/concerti/live-music/02.webp",
+      "caption": "Luci e atmosfera — 02"
+    },
+    {
+      "src": "images/concerti/live-music/03.webp",
+      "caption": "Backstage — 03"
+    }
+  ]
+}
       ]
     },
     {
