@@ -14,6 +14,23 @@
         {"src": "images/concerti/jax/03.webp", "caption": "JAX — 03"}
       ]
     },
+    ,
+{
+  "id": "john-de-leo",
+  "title": "John De Leo",
+  "subtitle": "Live · Concerti · Backstage",
+  "category": "CONCERTI",
+  "description": "Un racconto fotografico del live di John De Leo.",
+  "cover": "images/concerti/john_de_leo/01.webp",
+  "photos": [
+    {"src": "images/concerti/john_de_leo/01.webp", "caption": "John De Leo — 01"},
+    {"src": "images/concerti/john_de_leo/02.webp", "caption": "John De Leo — 02"},
+    {"src": "images/concerti/john_de_leo/03.webp", "caption": "John De Leo — 03"},
+    {"src": "images/concerti/john_de_leo/04.webp", "caption": "John De Leo — 04"},
+    {"src": "images/concerti/john_de_leo/05.webp", "caption": "John De Leo — 05"},
+    {"src": "images/concerti/john_de_leo/06.webp", "caption": "John De Leo — 06"}
+  ]
+}
     {
       "id": "articolo-31",
       "title": "Articolo 31",
