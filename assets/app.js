@@ -42,8 +42,7 @@ async function renderHome() {
       id: 'sport',
       title: 'Sport',
       subtitle: 'Azione · Competizione · Emozioni',
-      cover: 'images/demo-sport/01.svg'
-    }
+      cover: 'images/sport/pallavolo/05.webp'    }
   ];
 
   document.getElementById('gallery-count').textContent = '03 CATEGORIE';
@@ -52,8 +51,7 @@ async function renderHome() {
     <article class="gallery-card">
       <a class="gallery-cover" href="category.html?c=${c.id}">
         <img src="${c.cover}" alt="${c.title}" loading="lazy">
-        <span class="cover-cta">Esplora categoria ↗</span>
-      </a>
+<span class="cover-cta">Esplora categoria <span class="cover-arrow">↗</span></span>      </a>
       <h2>${c.title}</h2>
       <p>${c.subtitle}</p>
     </article>
@@ -233,8 +231,7 @@ async function renderCategory() {
                   style="${imageStyle}"
                 >`
               : `<div class="cover-placeholder">${escapeHTML(g.title)}</div>`}
-            <span class="cover-cta">Apri galleria ↗</span>
-          </a>
+<span class="cover-cta">Apri galleria <span class="cover-arrow">↗</span></span>          </a>
           <h2>${escapeHTML(g.title)}</h2>
           <p>${escapeHTML(g.subtitle || '')} · ${g.photos?.length || 0} fotografie</p>
         </article>`;
