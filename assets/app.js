@@ -216,9 +216,15 @@ async function renderCategory() {
     host.innerHTML = galleries.map(g => {
       const cover = g.cover || g.photos?.[0]?.src;
 
-      const imageStyle = (g.id === 'articolo-31' || g.id === 'john-de-leo')
+      const imageStyle = (g.id === 'articolo-31')
   ? 'object-position: center 35%;'
   : 'object-position: center center;';
+
+      const imageStyle = g.id === 'john-de-leo'
+  ? 'object-position: center 35%;'
+  : g.id === 'articolo-31'
+    ? 'object-position: center 35%;'
+    : 'object-position: center center;';
 
       return `
         <article class="gallery-card">
