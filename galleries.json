@@ -102,22 +102,33 @@
       ]
     },
     {
-      "id": "pallavolo",
-      "title": "Pallavolo",
-      "subtitle": "Sport · Squadra · Azione",
-      "category": "SPORT",
-      "description": "La pallavolo tra intensità, gioco di squadra e istanti decisivi.",
-      "cover": "images/sport/pallavolo/01.webp",
-      "photos": [
-        {"src": "images/sport/pallavolo/01.webp", "caption": "Pallavolo — 01"},
-        {"src": "images/sport/pallavolo/02.webp", "caption": "Pallavolo — 02"},
-        {"src": "images/sport/pallavolo/03.webp", "caption": "Pallavolo — 03"},
-        {"src": "images/sport/pallavolo/04.webp", "caption": "Pallavolo — 04"},
-        {"src": "images/sport/pallavolo/05.webp", "caption": "Pallavolo — 05"},
-        {"src": "images/sport/pallavolo/06.webp", "caption": "Pallavolo — 06"},
-        {"src": "images/sport/pallavolo/07.webp", "caption": "Pallavolo — 07"}
-      ]
-    },
+  "id": "pallavolo",
+  "title": "Pallavolo",
+  "subtitle": "Sport · Azione · Emozioni",
+  "category": "SPORT",
+  "description": "Un racconto fotografico della pallavolo, tra azione, concentrazione e momenti decisivi.",
+  "cover": "images/sport/pallavolo/01.webp",
+  "photos": [
+    { "src": "images/sport/pallavolo/01.webp" },
+    { "src": "images/sport/pallavolo/02.webp" },
+    { "src": "images/sport/pallavolo/03.webp" },
+    { "src": "images/sport/pallavolo/04.webp" },
+    { "src": "images/sport/pallavolo/05.webp" },
+    { "src": "images/sport/pallavolo/06.webp" },
+    { "src": "images/sport/pallavolo/07.webp" },
+    { "src": "images/sport/pallavolo/08.webp" },
+    { "src": "images/sport/pallavolo/09.webp" },
+    { "src": "images/sport/pallavolo/10.webp" },
+    { "src": "images/sport/pallavolo/11.webp" },
+    { "src": "images/sport/pallavolo/12.webp" },
+    { "src": "images/sport/pallavolo/13.webp" },
+    { "src": "images/sport/pallavolo/14.webp" },
+    { "src": "images/sport/pallavolo/15.webp" },
+    { "src": "images/sport/pallavolo/16.webp" },
+    { "src": "images/sport/pallavolo/17.webp" },
+    { "src": "images/sport/pallavolo/18.webp" }
+  ]
+},
     {
       "id": "events",
       "title": "Events",

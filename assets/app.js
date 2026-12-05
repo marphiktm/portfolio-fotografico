@@ -25,6 +25,8 @@ async function renderHome() {
   const host = document.getElementById('gallery-list');
   if (!host) return;
 
+  document.title = 'FILIPPO MARCOLLI — Fotografia';
+
   const categories = [
     {
       id: 'concerti',
@@ -75,7 +77,7 @@ async function renderGallery() {
       return;
     }
 
-    document.title = `${g.title} — Atelier`;
+    document.title = `${g.title} — Filippo Marcolli`;
     document.getElementById('gallery-title').textContent = g.title;
     document.getElementById('gallery-category').textContent = g.category || 'GALLERIA FOTOGRAFICA';
     document.getElementById('gallery-description').textContent = g.description || g.subtitle || '';
@@ -207,7 +209,7 @@ async function renderCategory() {
       g => (g.category || '').toLowerCase() === id
     );
 
-    document.title = `${category.title} — Atelier`;
+    document.title = `${category.title} — Filippo Marcolli`;
     document.getElementById('category-title').textContent = category.title;
     document.getElementById('category-label').textContent =
       'PORTFOLIO / ' + category.title.toUpperCase();
@@ -218,11 +220,11 @@ async function renderCategory() {
     host.innerHTML = galleries.map(g => {
       const cover = g.cover || g.photos?.[0]?.src;
 
-     const imageStyle = g.id === 'john-de-leo'
-  ? 'object-position: center 15%;'
-  : g.id === 'articolo-31'
-    ? 'object-position: center 35%;'
-    : 'object-position: center center;';
+      const imageStyle = g.id === 'john-de-leo'
+        ? 'object-position: center 15%;'
+        : g.id === 'articolo-31'
+          ? 'object-position: center 35%;'
+          : 'object-position: center center;';
 
       return `
         <article class="gallery-card">
