@@ -65,4 +65,15 @@
   .cover-cta:after {
     content: none !important;
   }
+
+  @media (max-width: 760px) {
+  .cover-cta:after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .cover-arrow {
+    display: none !important;
+  }
+}
 }
