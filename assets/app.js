@@ -109,8 +109,8 @@ async function renderGallery() {
 
             <img
               class="video-thumbnail"
-              src="images/still-life/prodotto/01.webp"
-              alt="Anteprima render 3D"
+              src="${escapeHTML(item.thumbnail || 'images/still-life/prodotto/1.webp')}"
+              alt="${escapeHTML(item.caption || 'Anteprima video')}"
               loading="lazy">
 
             <span class="photo-overlay video-overlay">Riproduci video</span>
