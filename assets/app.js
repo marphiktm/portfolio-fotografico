@@ -35,11 +35,11 @@ async function renderHome() {
       cover: 'images/concerti/jax/01.webp'
     },
     {
-  id: 'eventi',
-  title: 'Still Life & Extra',
-  subtitle: 'Product · Creative · Personal Projects',
-  cover: 'images/demo-evento/01.svg'
-},
+      id: 'eventi',
+      title: 'Still Life & Extra',
+      subtitle: 'Product · Creative · Personal Projects',
+      cover: 'images/demo-evento/01.svg'
+    },
     {
       id: 'sport',
       title: 'Sport',
@@ -48,7 +48,8 @@ async function renderHome() {
     }
   ];
 
-  document.getElementById('gallery-count').textContent = '03 CATEGORIE';
+  const count = document.getElementById('gallery-count');
+  if (count) count.textContent = '03 CATEGORIE';
 
   host.innerHTML = categories.map(c => `
     <article class="gallery-card">
@@ -77,45 +78,156 @@ async function renderGallery() {
       return;
     }
 
+    const photos = Array.isArray(g.photos) ? g.photos : [];
+    const videos = Array.isArray(g.videos) ? g.videos : [];
+
+    // Foto e video diventano un'unica sequenza.
+    const items = [
+      ...photos.map(item => ({ ...item, type: 'photo' })),
+      ...videos.map(item => ({ ...item, type: 'video' }))
+    ];
+
     document.title = `${g.title} — Filippo Marcolli`;
     document.getElementById('gallery-title').textContent = g.title;
-    document.getElementById('gallery-category').textContent = g.category || 'GALLERIA FOTOGRAFICA';
-    document.getElementById('gallery-description').textContent = g.description || g.subtitle || '';
-    document.getElementById('photo-count').textContent =
-      `${String(g.photos.length).padStart(2, '0')} FOTOGRAFIE`;
+    document.getElementById('gallery-category').textContent =
+      g.category || 'GALLERIA FOTOGRAFICA';
+    document.getElementById('gallery-description').textContent =
+      g.description || g.subtitle || '';
 
-    grid.innerHTML = g.photos.map((p, i) => `
-      <div class="photo-tile" role="button" tabindex="0"
-        data-index="${i}" aria-label="Visualizza foto ${i + 1}">
-        <img src="${escapeHTML(p.src)}"
-          alt="${escapeHTML(p.alt || p.caption || g.title)}"
-          loading="lazy">
-        <span class="photo-overlay">Visualizza foto</span>
-      </div>
-    `).join('') || '<p class="empty-state">Questa galleria è ancora vuota.</p>';
+    const count = document.getElementById('photo-count');
+    count.textContent = [
+      photos.length ? `${String(photos.length).padStart(2, '0')} FOTOGRAFIE` : '',
+      videos.length ? `${String(videos.length).padStart(2, '0')} VIDEO` : ''
+    ].filter(Boolean).join(' · ');
 
-    setupLightbox(g.photos);
+    grid.innerHTML = items.map((item, i) => {
+      if (item.type === 'video') {
+        return `
+          <div class="photo-tile video-tile" role="button" tabindex="0"
+            data-index="${i}" aria-label="Riproduci video ${i + 1}">
+            <video
+              class="video-thumbnail"
+              data-src="${escapeHTML(item.src)}"
+              muted
+              playsinline
+              loop
+              preload="none"
+              aria-hidden="true">
+            </video>
+            <span class="photo-overlay video-overlay">Riproduci video</span>
+            <span class="video-badge">VIDEO</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="photo-tile" role="button" tabindex="0"
+          data-index="${i}" aria-label="Visualizza foto ${i + 1}">
+          <img src="${escapeHTML(item.src)}"
+            alt="${escapeHTML(item.alt || item.caption || g.title)}"
+            loading="lazy">
+          <span class="photo-overlay">Visualizza foto</span>
+        </div>
+      `;
+    }).join('') || '<p class="empty-state">Questa galleria è ancora vuota.</p>';
+
+    setupVideoThumbnails(grid);
+    setupLightbox(items);
 
   } catch (e) {
+    console.error('Errore caricamento galleria:', e);
     grid.innerHTML = '<p class="empty-state">Errore nel caricamento della galleria.</p>';
   }
 }
 
-function setupLightbox(photos) {
+// Carica e riproduce le anteprime solo quando sono vicine allo schermo.
+function setupVideoThumbnails(grid) {
+  const thumbnails = grid.querySelectorAll('.video-thumbnail');
+
+  function activate(video) {
+    if (!video.src) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+
+    video.play().catch(() => {});
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const video = entry.target;
+
+        if (entry.isIntersecting) {
+          activate(video);
+        } else {
+          video.pause();
+        }
+      });
+    }, { rootMargin: '150px' });
+
+    thumbnails.forEach(video => observer.observe(video));
+  } else {
+    thumbnails.forEach(activate);
+  }
+}
+
+function setupLightbox(items) {
   const box = document.getElementById('lightbox');
   const img = document.getElementById('lightbox-image');
   const caption = document.getElementById('lightbox-caption');
   const counter = document.getElementById('lightbox-index');
+  const figure = box.querySelector('figure');
+
+  // Il player viene creato qui: non serve modificare gallery.html.
+  let player = document.getElementById('lightbox-video');
+
+  if (!player) {
+    player = document.createElement('video');
+    player.id = 'lightbox-video';
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.setAttribute('aria-label', 'Riproduzione video');
+    figure.insertBefore(player, figure.querySelector('figcaption'));
+  }
 
   let current = 0;
 
   function show(i) {
-    current = (i + photos.length) % photos.length;
-    img.src = photos[current].src;
-    img.alt = photos[current].alt || photos[current].caption || '';
-    caption.textContent = photos[current].caption || '';
+    if (!items.length) return;
+
+    current = (i + items.length) % items.length;
+    const item = items[current];
+
+    if (item.type === 'video') {
+      img.style.display = 'none';
+      img.removeAttribute('src');
+
+      player.style.display = 'block';
+      player.pause();
+      player.src = item.src;
+      player.load();
+
+      const playPromise = player.play();
+      if (playPromise) playPromise.catch(() => {});
+    } else {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      player.style.display = 'none';
+
+      img.style.display = 'block';
+      img.src = item.src;
+      img.alt = item.alt || item.caption || '';
+    }
+
+    caption.textContent = item.caption || (
+      item.type === 'video' ? 'Render 3D' : ''
+    );
+
     counter.textContent =
-      `${String(current + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}`;
+      `${String(current + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   }
 
   function open(i) {
@@ -130,6 +242,7 @@ function setupLightbox(photos) {
     box.classList.remove('open');
     box.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    player.pause();
   }
 
   document.querySelectorAll('.photo-tile').forEach(tile => {
@@ -155,7 +268,12 @@ function setupLightbox(photos) {
 
   document.addEventListener('keydown', e => {
     if (!box.classList.contains('open')) return;
+
     if (e.key === 'Escape') close();
+
+    // Evita di cambiare video/foto mentre si usano i controlli del player.
+    if (e.target === player) return;
+
     if (e.key === 'ArrowRight') show(current + 1);
     if (e.key === 'ArrowLeft') show(current - 1);
   });
@@ -167,13 +285,12 @@ function setupLightbox(photos) {
   }, { passive: true });
 
   box.addEventListener('touchend', e => {
+    if (e.target.closest('video')) return;
+
     const dx = e.changedTouches[0].screenX - startX;
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
   }, { passive: true });
 }
-
-renderHome();
-renderGallery();
 
 async function renderCategory() {
   const host = document.getElementById('category-galleries');
@@ -224,7 +341,12 @@ async function renderCategory() {
         ? 'object-position: center 15%;'
         : g.id === 'articolo-31'
           ? 'object-position: center 35%;'
-          : 'object-position: center center;';
+          : g.id === 'ritratto'
+            ? 'object-position: center 65%;'
+            : 'object-position: center center;';
+
+      const photoCount = g.photos?.length || 0;
+      const videoCount = g.videos?.length || 0;
 
       return `
         <article class="gallery-card">
@@ -240,13 +362,16 @@ async function renderCategory() {
             <span class="cover-cta">Apri galleria <span class="cover-arrow">↗</span></span>
           </a>
           <h2>${escapeHTML(g.title)}</h2>
-          <p>${escapeHTML(g.subtitle || '')} · ${g.photos?.length || 0} fotografie</p>
+          <p>${escapeHTML(g.subtitle || '')} · ${photoCount} fotografie${videoCount ? ` · ${videoCount} video` : ''}</p>
         </article>`;
     }).join('') || '<p class="empty-state">Le gallerie arriveranno presto.</p>';
 
   } catch (e) {
+    console.error('Errore caricamento categorie:', e);
     host.innerHTML = '<p class="empty-state">Errore nel caricamento delle gallerie.</p>';
   }
 }
 
+renderHome();
+renderGallery();
 renderCategory();

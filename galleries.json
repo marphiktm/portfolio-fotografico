@@ -141,7 +141,7 @@
         {"src": "images/demo-evento/02.svg", "caption": "Il racconto — 02"},
         {"src": "images/demo-evento/03.svg", "caption": "Il racconto — 03"}
       ]
-    }
+    },
     
 {
   "id": "prodotto",
@@ -155,6 +155,15 @@
     { "src": "images/still-life/prodotto/02.webp" },
     { "src": "images/still-life/prodotto/03.webp" },
     { "src": "images/still-life/prodotto/04.webp" }
+  ],
+  "videos": [
+    { "src": "videos/still-life/prodotto-01.mp4", "caption": "Render 3D — 01" },
+    { "src": "videos/still-life/prodotto-02.mp4", "caption": "Render 3D — 02" },
+    { "src": "videos/still-life/prodotto-03.mp4", "caption": "Render 3D — 03" },
+    { "src": "videos/still-life/prodotto-04.mp4", "caption": "Render 3D — 04" },
+    { "src": "videos/still-life/prodotto-05.mp4", "caption": "Render 3D — 05" },
+    { "src": "videos/still-life/prodotto-06.mp4", "caption": "Render 3D — 06" },
+    { "src": "videos/still-life/prodotto-07.mp4", "caption": "Render 3D — 07" }
   ]
 },
 {
