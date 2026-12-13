@@ -755,16 +755,12 @@ a {
 }
 
 .split-left {
-  left: 0;
-  z-index: 1;
-  background-position: center center;
-clip-path: polygon(0 0, 100% 0, 49% 100%, 0 100%);
+  /* lascia invariate le altre proprietà */
+  clip-path: polygon(0 0, 100% 0, 49% 100%, 0 100%);
 }
 
 .split-right {
-  right: 0;
-  z-index: 2;
-  background-position: center center;
-clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+  /* lascia invariate le altre proprietà */
+  clip-path: polygon(51% 0, 100% 0, 100% 100%, 0 100%);
 }
 }
