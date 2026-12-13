@@ -35,11 +35,11 @@ async function renderHome() {
       cover: 'images/concerti/jax/01.webp'
     },
     {
-      id: 'eventi',
-      title: 'Eventi',
-      subtitle: 'Corporate · Cerimonie · Reportage',
-      cover: 'images/demo-evento/01.svg'
-    },
+  id: 'eventi',
+  title: 'Still Life & Extra',
+  subtitle: 'Product · Creative · Personal Projects',
+  cover: 'images/demo-evento/01.svg'
+},
     {
       id: 'sport',
       title: 'Sport',
