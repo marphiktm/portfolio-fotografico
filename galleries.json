@@ -157,36 +157,45 @@
     { "src": "images/still-life/prodotto/04.webp" }
   ],
  
+
 "videos": [
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-01.mov",
-    "caption": "Render 3D — 01"
+    "caption": "Render 3D — 01",
+    "thumbnail": "images/still-life/prodotto/1.webp"
   },
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-02.mov",
-    "caption": "Render 3D — 02"
+    "caption": "Render 3D — 02",
+    "thumbnail": "images/still-life/prodotto/2.webp"
   },
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-03.mov",
-    "caption": "Render 3D — 03"
+    "caption": "Render 3D — 03",
+    "thumbnail": "images/still-life/prodotto/3.webp"
   },
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-04.mov",
-    "caption": "Render 3D — 04"
+    "caption": "Render 3D — 04",
+    "thumbnail": "images/still-life/prodotto/4.webp"
   },
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-05.mov",
-    "caption": "Render 3D — 05"
+    "caption": "Render 3D — 05",
+    "thumbnail": "images/still-life/prodotto/5.webp"
   },
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-06.mov",
-    "caption": "Render 3D — 06"
+    "caption": "Render 3D — 06",
+    "thumbnail": "images/still-life/prodotto/6.webp"
   },
   {
     "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-07.mov",
-    "caption": "Render 3D — 07"
+    "caption": "Render 3D — 07",
+    "thumbnail": "images/still-life/prodotto/7.webp"
   }
 ]
+
 
 },
 {
