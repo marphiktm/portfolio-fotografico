@@ -738,20 +738,38 @@ a {
 
 /* COPERTINA STILL LIFE - DOPPIA IMMAGINE FUSA */
 
+.split-cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #171716;
+}
+
+.split-cover-image {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+}
+
 .split-left {
   z-index: 1;
+  background-position: left center;
   clip-path: polygon(0 0, 68% 0, 42% 100%, 0 100%);
 }
 
 .split-right {
   z-index: 2;
+  background-position: right center;
   clip-path: polygon(68% 0, 100% 0, 100% 100%, 42% 100%);
+
   -webkit-mask-image: linear-gradient(
     115deg,
     transparent 0%,
     rgba(0,0,0,0.2) 12%,
     #000 42%
   );
+
   mask-image: linear-gradient(
     115deg,
     transparent 0%,
