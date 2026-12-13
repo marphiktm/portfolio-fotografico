@@ -107,14 +107,11 @@ async function renderGallery() {
           <div class="photo-tile video-tile" role="button" tabindex="0"
             data-index="${i}" aria-label="Riproduci video ${i + 1}">
 
-            <video
+            <img
               class="video-thumbnail"
-              data-src="${escapeHTML(item.src)}"
-              muted
-              playsinline
-              preload="none"
-              aria-hidden="true">
-            </video>
+              src="images/still-life/prodotto/01.webp"
+              alt="Anteprima render 3D"
+              loading="lazy">
 
             <span class="photo-overlay video-overlay">Riproduci video</span>
             <span class="video-badge">VIDEO</span>
@@ -133,83 +130,12 @@ async function renderGallery() {
       `;
     }).join('') || '<p class="empty-state">Questa galleria è ancora vuota.</p>';
 
-    setupVideoThumbnails(grid);
     setupLightbox(items);
 
   } catch (e) {
     console.error('Errore caricamento galleria:', e);
     grid.innerHTML = '<p class="empty-state">Errore nel caricamento della galleria.</p>';
   }
-}
-
-// Genera automaticamente la copertina usando il fotogramma centrale del video.
-function setupVideoThumbnails(grid) {
-  const thumbnails = grid.querySelectorAll('.video-thumbnail');
-
-  thumbnails.forEach(video => {
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-
-    video.addEventListener('loadedmetadata', () => {
-      if (!Number.isFinite(video.duration) || video.duration <= 0) {
-        return;
-      }
-
-      // Cerca il fotogramma esattamente a metà video.
-      video.currentTime = video.duration / 2;
-
-    }, { once: true });
-
-    video.addEventListener('seeked', () => {
-      if (!video.videoWidth || !video.videoHeight) return;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-
-      const context = canvas.getContext('2d');
-
-      if (!context) return;
-
-      context.drawImage(
-        video,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
-
-      try {
-        // Trasforma il fotogramma in un'immagine JPEG.
-        const image = document.createElement('img');
-
-        image.src = canvas.toDataURL('image/jpeg', 0.88);
-        image.alt = 'Anteprima render 3D';
-        image.className = 'video-thumbnail';
-        image.loading = 'lazy';
-
-        // Sostituisce il video con la sua copertina.
-        video.replaceWith(image);
-
-        // Libera le risorse del video temporaneo.
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
-
-      } catch (error) {
-        console.warn('Impossibile creare anteprima video:', error);
-      }
-
-    }, { once: true });
-
-    video.addEventListener('error', () => {
-      console.warn('Errore caricamento anteprima:', video.dataset.src);
-    }, { once: true });
-
-    video.src = video.dataset.src;
-    video.load();
-  });
 }
 
 function setupLightbox(items) {
@@ -227,7 +153,7 @@ function setupLightbox(items) {
     player.id = 'lightbox-video';
     player.controls = true;
     player.playsInline = true;
-    player.preload = 'metadata';
+    player.preload = 'none';
     player.setAttribute('aria-label', 'Riproduzione video');
 
     figure.insertBefore(player, figure.querySelector('figcaption'));
@@ -247,6 +173,9 @@ function setupLightbox(items) {
 
       player.style.display = 'block';
       player.pause();
+      player.removeAttribute('src');
+      player.load();
+
       player.src = item.src;
       player.load();
 
@@ -285,6 +214,8 @@ function setupLightbox(items) {
     box.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     player.pause();
+    player.removeAttribute('src');
+    player.load();
   }
 
   document.querySelectorAll('.photo-tile').forEach(tile => {
