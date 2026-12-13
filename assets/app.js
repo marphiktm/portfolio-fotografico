@@ -220,13 +220,13 @@ async function renderCategory() {
     host.innerHTML = galleries.map(g => {
       const cover = g.cover || g.photos?.[0]?.src;
 
-      const imageStyle = g.id === 'john-de-leo'
-        ? 'object-position: center 15%;'
-        : g.id === 'articolo-31'
-          ? 'object-position: center 35%;'
-          : 'object-position: center center;';
-      g.id === 'ritratto' ? 'object-position: center 65%;' ;
-
+     const imageStyle = g.id === 'john-de-leo'
+  ? 'object-position: center 15%;'
+  : g.id === 'articolo-31'
+    ? 'object-position: center 35%;'
+    : g.id === 'ritratto'
+      ? 'object-position: center 65%;'
+      : 'object-position: center center;';
       return `
         <article class="gallery-card">
           <a class="gallery-cover" href="${galleryUrl(g.id)}">
