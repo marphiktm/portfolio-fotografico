@@ -21,6 +21,7 @@ function galleryUrl(id) {
   return `gallery.html?g=${encodeURIComponent(id)}`;
 }
 
+
 async function renderHome() {
   const host = document.getElementById('gallery-list');
   if (!host) return;
@@ -38,7 +39,8 @@ async function renderHome() {
       id: 'eventi',
       title: 'Still Life & Extra',
       subtitle: 'Product · Creative · Personal Projects',
-      cover: 'images/demo-evento/01.svg'
+      cover: 'images/demo-evento/01.svg',
+      splitCover: true
     },
     {
       id: 'sport',
@@ -51,10 +53,28 @@ async function renderHome() {
   const count = document.getElementById('gallery-count');
   if (count) count.textContent = '03 CATEGORIE';
 
+  const data = await loadGalleries();
+  const prodotto = data.galleries.find(g => g.id === 'prodotto');
+  const ritratto = data.galleries.find(g => g.id === 'ritratto');
+
+  const prodottoCover = prodotto?.cover || prodotto?.photos?.[0]?.src;
+  const ritrattoCover = ritratto?.cover || ritratto?.photos?.[0]?.src;
+
   host.innerHTML = categories.map(c => `
     <article class="gallery-card">
-      <a class="gallery-cover" href="category.html?c=${c.id}">
-        <img src="${c.cover}" alt="${c.title}" loading="lazy">
+      <a class="gallery-cover ${c.splitCover ? 'split-cover' : ''}"
+         href="category.html?c=${c.id}">
+
+        ${c.splitCover && prodottoCover && ritrattoCover
+          ? `
+            <span class="split-cover-image split-left"
+              style="background-image:url('${escapeHTML(prodottoCover)}')"></span>
+            <span class="split-cover-image split-right"
+              style="background-image:url('${escapeHTML(ritrattoCover)}')"></span>
+          `
+          : `<img src="${c.cover}" alt="${c.title}" loading="lazy">`
+        }
+
         <span class="cover-cta">Esplora categoria <span class="cover-arrow">↗</span></span>
       </a>
       <h2>${c.title}</h2>
@@ -62,6 +82,7 @@ async function renderHome() {
     </article>
   `).join('');
 }
+
 
 async function renderGallery() {
   const grid = document.getElementById('photo-grid');
