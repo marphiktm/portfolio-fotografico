@@ -35,6 +35,12 @@ async function renderHome() {
       cover: 'images/concerti/jax/01.webp'
     },
     {
+      id: 'eventi',
+      title: 'Still Life & Extra',
+      subtitle: 'Product · Creative · Personal Projects',
+      cover: 'images/demo-evento/01.svg'
+    },
+    {
       id: 'sport',
       title: 'Sport',
       subtitle: 'Azione · Competizione · Emozioni',
@@ -43,7 +49,7 @@ async function renderHome() {
   ];
 
   const count = document.getElementById('gallery-count');
-  if (count) count.textContent = '02 CATEGORIE';
+  if (count) count.textContent = '03 CATEGORIE';
 
   host.innerHTML = categories.map(c => `
     <article class="gallery-card">
@@ -279,8 +285,8 @@ async function renderCategory() {
         description: 'Live music, backstage e reportage dal palco.'
       },
       eventi: {
-        title: 'Eventi',
-        description: 'Persone, occasioni e momenti da ricordare.'
+        title: 'Still Life & Extra',
+        description: 'Product, creative e personal projects.'
       },
       sport: {
         title: 'Sport',
@@ -295,8 +301,9 @@ async function renderCategory() {
       return;
     }
 
-    const galleries = data.galleries.filter(
-      g => (g.category || '').toLowerCase() === id
+    const galleries = data.galleries.filter(g =>
+      (g.category || '').toLowerCase() === id &&
+      !(id === 'eventi' && g.id === 'events')
     );
 
     document.title = `${category.title} — Filippo Marcolli`;
