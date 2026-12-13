@@ -225,6 +225,7 @@ async function renderCategory() {
         : g.id === 'articolo-31'
           ? 'object-position: center 35%;'
           : 'object-position: center center;';
+      g.id === 'ritratto' ? 'object-position: center 65%;' ;
 
       return `
         <article class="gallery-card">
