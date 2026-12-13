@@ -157,8 +157,7 @@
     { "src": "images/still-life/prodotto/04.webp" }
   ],
   "videos": [
-    { "src": "videos/still-life/prodotto-01.mp4", "caption": "Render 3D — 01" },
-    { "src": "videos/still-life/prodotto-02.mp4", "caption": "Render 3D — 02" },
+{ "src": "https://pub-ec22b483a1c646a9851de780ebd6547b.r2.dev/prodotto-01.mov", "caption": "Render 3D — 01" }    { "src": "videos/still-life/prodotto-02.mp4", "caption": "Render 3D — 02" },
     { "src": "videos/still-life/prodotto-03.mp4", "caption": "Render 3D — 03" },
     { "src": "videos/still-life/prodotto-04.mp4", "caption": "Render 3D — 04" },
     { "src": "videos/still-life/prodotto-05.mp4", "caption": "Render 3D — 05" },
