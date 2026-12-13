@@ -35,12 +35,6 @@ async function renderHome() {
       cover: 'images/concerti/jax/01.webp'
     },
     {
-      id: 'eventi',
-      title: 'Still Life & Extra',
-      subtitle: 'Product · Creative · Personal Projects',
-      cover: 'images/demo-evento/01.svg'
-    },
-    {
       id: 'sport',
       title: 'Sport',
       subtitle: 'Azione · Competizione · Emozioni',
@@ -49,7 +43,7 @@ async function renderHome() {
   ];
 
   const count = document.getElementById('gallery-count');
-  if (count) count.textContent = '03 CATEGORIE';
+  if (count) count.textContent = '02 CATEGORIE';
 
   host.innerHTML = categories.map(c => `
     <article class="gallery-card">
@@ -81,7 +75,6 @@ async function renderGallery() {
     const photos = Array.isArray(g.photos) ? g.photos : [];
     const videos = Array.isArray(g.videos) ? g.videos : [];
 
-    // Foto e video diventano un'unica sequenza.
     const items = [
       ...photos.map(item => ({ ...item, type: 'photo' })),
       ...videos.map(item => ({ ...item, type: 'video' }))
@@ -145,7 +138,6 @@ function setupLightbox(items) {
   const counter = document.getElementById('lightbox-index');
   const figure = box.querySelector('figure');
 
-  // Il player viene creato qui: non serve modificare gallery.html.
   let player = document.getElementById('lightbox-video');
 
   if (!player) {
@@ -250,7 +242,6 @@ function setupLightbox(items) {
 
     if (e.key === 'Escape') close();
 
-    // Evita di cambiare video/foto mentre si usano i controlli del player.
     if (e.target === player) return;
 
     if (e.key === 'ArrowRight') show(current + 1);
@@ -329,7 +320,7 @@ async function renderCategory() {
         : g.id === 'articolo-31'
           ? 'object-position: center 35%;'
           : g.id === 'ritratto'
-            ? 'object-position: center 65%;'
+            ? 'object-position: center 15%;'
             : 'object-position: center center;';
 
       const photoCount = g.photos?.length || 0;
